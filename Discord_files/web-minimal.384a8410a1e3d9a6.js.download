@@ -1,0 +1,22 @@
+// ... wewnątrz app.get('/') w pliku main.js ...
+
+    fs.readFile(path.join(__dirname, 'Discord.html'), 'utf8', (err, data) => {
+        if (err) return res.status(500).send('Błąd wczytywania pliku');
+
+        let modifiedData = data
+            // 1. Zmiana napisu nad nazwą serwera (kto zaprasza)
+            .replace(
+                'style="color: var(--text-default);">Zostałeś zweryfikowany</div>',
+                'style="color: var(--text-default);">Twoje połączenie zostało sprawdzone</div>'
+            )
+            // 2. Zmiana głównego napisu na przycisku
+            .replace(
+                'data-text-variant="text-md/medium">Powrót do serwera</span>',
+                'data-text-variant="text-md/medium">Zweryfikowano</span>'
+            )
+            // 3. Opcjonalnie: zmiana koloru kropki "online" na stały sukces (jeśli chcesz)
+            .replace('1 online', 'System aktywny')
+            .replace('2 członków', 'Dostęp autoryzowany');
+
+        res.send(modifiedData);
+    });
